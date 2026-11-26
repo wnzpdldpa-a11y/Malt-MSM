@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>몰트MSM - 관절 및 연골건강 건강기능식품 상세페이지</title>
+
+    <!-- Pretendard 웹폰트 CDN 연결 -->
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <!-- Tailwind CSS CDN 연결 (반응형 레이아웃 및 유틸리티 보조) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /* ==========================================================================
+       1. 디자인 토큰 (컬러 변수 및 기본 타이포그래피)
+       ========================================================================== */
+      :root {
+        --color-deep-green: #1e4634; /* 메인 브랜드 딥 그린 */
+        --color-deep-green-light: #285943; /* 카드/서브 배경용 그린 */
+        --color-soft-green: #ebf1ee; /* 연한 그린 면 배경 */
+        --color-warm-orange: #d97736; /* 포인트 웜 오렌지/브라운 */
+        --color-warm-beige: #f5f3ee; /* 메인 웜 베이지 배경 */
+        --color-beige-dark: #eae6dc; /* 구분선 및 서브 베이지 */
+        --color-white: #ffffff; /* 순백색 */
+        --color-text-dark: #1c2420; /* 다크 본문 텍스트 */
+        --color-text-gray: #5a635e; /* 보조 설명 텍스트 */
+        --color-text-light: #8a948e; /* 캡션/안내 텍스트 */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      body {
+        font-family:
+          "Pretendard",
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          Roboto,
+          sans-serif;
+        background-color: #e2e5e3; /* PC 화면에서 모바일 컨테이너를 돋보이게 하는 바깥 배경 */
+        color: var(--color-text-dark);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .function-grid .function-box {
+        min-height: 175px; /* 원래 높이와 같은 값 */
+      }
+
+      /* 모바일 상세페이지 중심 컨테이너 (480px~540px 최적화) */
+      .detail-container {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+        background-color: var(--color-white);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      /* ==========================================================================
+       2. 상단 히어로(메인) 영역 스타일
+       ========================================================================== */
+      .hero-section {
+        background-color: var(--color-deep-green);
+        color: var(--color-white);
+        padding: 56px 28px 44px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* 알약(Pill) 형태 상단 보조 배지 */
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #e6f0ec;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 6px 16px;
+        border-radius: 9999px;
+        margin-bottom: 18px;
+        backdrop-filter: blur(4px);
+      }
+
+      .hero-title {
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+
+      .hero-subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        color: #d5e2dc;
+        line-height: 1.45;
+        margin-bottom: 36px;
+      }
+
+      .hero-subtitle strong {
+        font-weight: 700;
+        color: var(--color-white);
+      }
+
+      /* 제품 이미지 플레이스홀더 영역 + 원형 글로우 + 바닥 그림자 */
+      .product-showcase {
+        position: relative;
+        width: 100%;
+        height: 290px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+
+      /* 뒤쪽 원형 글로우 효과 */
+      .product-glow {
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(30, 70, 52, 0) 70%
+        );
+        pointer-events: none;
+      }
+
+      /* 실제 제품 이미지 교체용 박스 */
+      .product-placeholder {
+        position: relative;
+        z-index: 2;
+        width: 86%;
+        height: 240px;
+        border: 1.5px dashed rgba(255, 255, 255, 0.35);
+        border-radius: 20px;
+        background-color: rgba(255, 255, 255, 0.04);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        transition: all 0.2s ease;
+      }
+
+      .product-placeholder:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* 은은한 바닥 그림자 */
+      .product-floor-shadow {
+        position: absolute;
+        bottom: 12px;
+        width: 60%;
+        height: 18px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(10, 26, 19, 0.65) 0%,
+          rgba(10, 26, 19, 0) 75%
+        );
+        border-radius: 50%;
+        z-index: 1;
+      }
+
+      /* 하단 3단 스펙 요약 바 */
+      .hero-spec-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background-color: rgba(18, 44, 32, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 16px 8px;
+        text-align: center;
+      }
+
+      .spec-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 6px;
+      }
+
+      .spec-item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 15%;
+        height: 70%;
+        width: 1px;
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .spec-label {
+        font-size: 11px;
+        color: #a6bdb3;
+        margin-bottom: 4px;
+        font-weight: 500;
+      }
+
+      .spec-value {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--color-white);
+        letter-spacing: -0.02em;
+      }
+
+      /* ==========================================================================
+       3. 핵심 포인트 (POINT 01~03) 섹션 - 중앙 정렬 변주
+       ========================================================================== */
+      .point-section {
+        background-color: var(--color-warm-beige);
+        background-image:
+          linear-gradient(rgba(245, 243, 238, 0.82), rgba(245, 243, 238, 0.82)),
+          url("img/몰트msm 보리밭.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 60px 28px;
+      }
+
+      .section-header-center {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+
+      .eyebrow-orange {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: var(--color-warm-orange);
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.32;
+        color: var(--color-text-dark);
+        letter-spacing: -0.02em;
+      }
+
+      .point-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .point-card {
+        background-color: var(--color-white);
+        border-radius: 18px;
+        padding: 24px 22px;
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        box-shadow: 0 6px 20px rgba(28, 36, 32, 0.04);
+        border: 1px solid rgba(28, 36, 32, 0.04);
+      }
+
+      /* POINT 01 카드: 반투명 배경 이미지 + 시인성 확보용 박스 확장 */
+      .point-card.point-card-01 {
+        position: relative;
+        overflow: hidden;
+        min-height: 168px;
+        padding: 32px 24px;
+        align-items: center;
+        background-color: var(--color-white);
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.58)),
+          url("img/몰트msm 보리밭.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .point-card.point-card-01 .point-num,
+      .point-card.point-card-01 .point-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .point-card.point-card-01 .point-content p {
+        color: var(--color-text-dark);
+        font-weight: 500;
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+      }
+
+      .point-card.point-card-02 {
+        position: relative;
+        overflow: hidden;
+        min-height: 168px;
+        padding: 32px 24px;
+        align-items: center;
+        background-color: var(--color-white);
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.58)),
+          url("img/제조공정.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .point-card.point-card-02 .point-num,
+      .point-card.point-card-02 .point-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .point-card.point-card-02 .point-content p {
+        color: var(--color-text-dark);
+        font-weight: 500;
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+      }
+
+      .point-card.point-card-03 {
+        position: relative;
+        overflow: hidden;
+        min-height: 168px;
+        padding: 32px 24px;
+        align-items: center;
+        background-color: var(--color-white);
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.58)),
+          url("img/하루4정.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .point-card.point-card-03 .point-num,
+      .point-card.point-card-03 .point-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .point-card.point-card-03 .point-content p {
+        color: var(--color-text-dark);
+        font-weight: 500;
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+      }
+
+      .point-num {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--color-warm-orange);
+        line-height: 1.1;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+
+      .point-content h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--color-text-dark);
+        margin-bottom: 6px;
+        line-height: 1.35;
+      }
+
+      .point-content p {
+        font-size: 14.5px;
+        color: var(--color-text-gray);
+        line-height: 1.55;
+      }
+
+      .highlight-orange {
+        color: var(--color-warm-orange);
+        font-weight: 700;
+      }
+
+      /* ==========================================================================
+       4. 기능성 정보 섹션 - 부드러운 면(Fill) 박스 + 아이콘
+       ========================================================================== */
+      .function-section {
+        background-color: var(--color-white);
+        padding: 60px 28px;
+      }
+
+      .section-header-left {
+        margin-bottom: 28px;
+      }
+
+      .function-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      /* 테두리 선을 없앤 연한 베이지/그린 면 스타일 박스 */
+      .function-box {
+        border-radius: 18px;
+        padding: 24px 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .function-box.beige-fill {
+        position: relative;
+        z-index: 1;
+        background-color: var(--color-warm-beige);
+        background-image: url("img/편안한\ 관절\,\ 행복한\ 일상.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* hover 시 박스 밖으로 확장되는 원본 비율 사진 */
+      /* hover 시 박스 밖으로 확장되는 원본 비율 사진 */
+      .function-box.beige-fill .function-hover-img {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: calc(200% + 14px); /* 왼쪽 박스부터 오른쪽 박스 끝까지 */
+        max-width: none;
+        height: auto; /* 원본 비율 유지 */
+        transform: translateY(-50%) scale(0.92);
+        transform-origin: left center;
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        pointer-events: none; /* 사진이 마우스를 가로채지 않게 */
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        z-index: 10;
+      }
+
+      .function-box.beige-fill:hover {
+        z-index: 20; /* 옆 박스와 아래 칸 위로 올라오게 */
+      }
+
+      .function-box.beige-fill:hover .function-hover-img {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+      }
+
+      .function-box.beige-fill .function-icon-wrap {
+        display: none;
+      }
+
+      .function-box.beige-fill .function-box-sub,
+      .function-box.beige-fill .function-box-main {
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      }
+
+      .function-box.green-fill {
+        position: relative;
+        z-index: 1;
+        background-color: var(--color-soft-green);
+        background-image: url("img/섭취기준량\,하루100프로.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* hover 시 박스 밖(왼쪽 방향)으로 확장되는 원본 비율 사진 */
+      .function-box.green-fill .function-hover-img {
+        position: absolute;
+        top: 50%;
+        right: 0; /* 오른쪽 끝 기준 */
+        width: calc(200% + 14px); /* 오른쪽 박스부터 왼쪽 박스 끝까지 */
+        max-width: none;
+        height: auto;
+        transform: translateY(-50%) scale(0.92);
+        transform-origin: right center; /* 오른쪽에서 왼쪽으로 커짐 */
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        z-index: 10;
+      }
+
+      .function-box.green-fill:hover {
+        z-index: 20;
+      }
+
+      .function-box.green-fill:hover .function-hover-img {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+      }
+
+      /* 왼쪽 박스처럼 아이콘·글씨는 숨김 (사진 안에 문구가 있을 때) */
+      .function-box.green-fill .function-icon-wrap,
+      .function-box.green-fill .function-box-sub,
+      .function-box.green-fill .function-box-main {
+        display: none;
+      }
+
+      .function-icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background-color: var(--color-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        color: var(--color-deep-green);
+      }
+
+      .function-box-sub {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-gray);
+        margin-bottom: 6px;
+      }
+
+      .function-box-main {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--color-text-dark);
+        line-height: 1.38;
+      }
+
+      .function-graphic-placeholder {
+        width: 100%;
+        height: 190px;
+        background-color: var(--color-warm-beige);
+        border-radius: 18px;
+        border: 1.5px dashed #cfc9bc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-gray);
+        font-size: 13.5px;
+        text-align: center;
+        padding: 16px;
+      }
+
+      /* ==========================================================================
+       5. 원료 시험성적서 섹션 (MSM2 디자인: 센터 정렬 + 골드 포인트 + 2x2 아이콘 그리드)
+       ========================================================================== */
+      .coa-section {
+        --coa-bg: #1b4332;
+        --coa-gold: #c9a56a;
+        --coa-line: rgba(255, 255, 255, 0.25);
+        --coa-muted: rgba(255, 255, 255, 0.55);
+        background-color: var(--coa-bg);
+        color: var(--color-white);
+        padding: 60px 28px 32px;
+        text-align: center;
+      }
+
+      .coa-section .coa-gold {
+        color: var(--coa-gold);
+      }
+
+      .coa-sub {
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+
+      .coa-title {
+        font-size: 40px;
+        font-weight: 900;
+        line-height: 1.3;
+        letter-spacing: -0.04em;
+      }
+
+      .coa-purity {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 14px;
+        margin: 44px 0 38px;
+        font-weight: 900;
+      }
+      .coa-purity-label {
+        font-size: 34px;
+      }
+      .coa-purity-num {
+        font-size: 52px;
+        color: var(--coa-gold);
+        letter-spacing: -0.04em;
+      }
+
+      .coa-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid var(--coa-line);
+        border-bottom: 1px solid var(--coa-line);
+      }
+      .coa-feature {
+        padding: 30px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .coa-feature:nth-child(odd) {
+        border-right: 1px solid var(--coa-line);
+      }
+      .coa-feature:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--coa-line);
+      }
+      .coa-feature p {
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.45;
+        letter-spacing: -0.03em;
+      }
+
+      /* PNG 아이콘을 골드색으로 변환 (검정/흰색 단색 아이콘일 때) */
+      .coa-icon {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        filter: brightness(0) saturate(100%) invert(68%) sepia(30%)
+          saturate(500%) hue-rotate(5deg);
+      }
+
+      .coa-footnote {
+        margin-top: 24px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--coa-muted);
+      }
+
+      /* 작은 모바일 화면 대응 */
+      @media (max-width: 420px) {
+        .coa-section {
+          padding: 48px 18px 28px;
+        }
+        .coa-sub {
+          font-size: 18px;
+        }
+        .coa-title {
+          font-size: 32px;
+        }
+        .coa-purity {
+          gap: 10px;
+          margin: 34px 0 30px;
+        }
+        .coa-purity-label {
+          font-size: 26px;
+        }
+        .coa-purity-num {
+          font-size: 40px;
+        }
+        .coa-feature {
+          padding: 24px 6px;
+        }
+        .coa-feature p {
+          font-size: 14px;
+        }
+        .coa-icon {
+          width: 40px;
+          height: 40px;
+        }
+        .coa-footnote {
+          font-size: 11px;
+        }
+      }
+
+      /* ==========================================================================
+       6. 섭취 방법 섹션 (SVG 미니 아이콘 + 3단 카드)
+       ========================================================================== */
+      .intake-section {
+        background-color: var(--color-white);
+        padding: 0; /* 이미지가 섹션을 꽉 채우도록 */
+      }
+
+      .intake-image {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto; /* 원본 비율 유지 */
+      }
+
+      .intake-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .intake-card {
+        background-color: var(--color-warm-beige);
+        border-radius: 18px;
+        padding: 24px 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .intake-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-color: var(--color-white);
+        color: var(--color-deep-green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      }
+
+      .intake-sub {
+        font-size: 12.5px;
+        color: var(--color-text-gray);
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .intake-main {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--color-text-dark);
+        line-height: 1.25;
+      }
+
+      /* ==========================================================================
+       7. 하단 정보 영역 (주의사항, 제품 정보 표, 배송/교환/환불 안내)
+       ========================================================================== */
+      .caution-section {
+        background-color: var(--color-warm-beige);
+        padding: 48px 28px;
+      }
+
+      .info-heading {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--color-text-dark);
+        margin-bottom: 18px;
+        letter-spacing: -0.01em;
+      }
+
+      .caution-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .caution-list li {
+        position: relative;
+        padding-left: 14px;
+        font-size: 13.5px;
+        color: var(--color-text-gray);
+        line-height: 1.65;
+      }
+
+      .caution-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--color-warm-orange);
+        font-weight: 700;
+      }
+
+      .caution-notice {
+        font-size: 12px;
+        color: var(--color-text-light);
+        line-height: 1.6;
+        padding-top: 14px;
+        border-top: 1px solid var(--color-beige-dark);
+      }
+
+      /* 제품 고시 정보 표 섹션 */
+      .spec-table-section {
+        background-color: var(--color-white);
+        padding: 48px 28px;
+      }
+
+      .spec-table {
+        border-top: 2px solid var(--color-text-dark);
+        border-bottom: 1px solid #e2e6e4;
+      }
+
+      .spec-row {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 14px;
+        padding: 15px 4px;
+        border-bottom: 1px solid #ecefed;
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+
+      .spec-row:last-child {
+        border-bottom: none;
+      }
+
+      .spec-th {
+        font-weight: 700;
+        color: var(--color-text-dark);
+      }
+
+      .spec-td {
+        color: var(--color-text-gray);
+      }
+
+      /* 배송·교환·환불 안내 섹션 */
+      .shipping-section {
+        background-color: var(--color-warm-beige);
+        padding: 44px 28px 64px;
+      }
+
+      .shipping-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .shipping-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--color-text-gray);
+        line-height: 1.6;
+      }
+
+      .shipping-tag {
+        display: inline-block;
+        background-color: var(--color-white);
+        border: 1px solid #dcd7cc;
+        color: var(--color-text-dark);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      /* point 섹션 헤더 */
+      .point-section .section-header-center {
+        margin-bottom: 44px;
+      }
+
+      .point-section .eyebrow-orange {
+        margin-bottom: 18px;
+      }
+
+      .point-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .point-title-sub {
+        font-size: 19px;
+        font-weight: 500;
+        line-height: 1.4;
+        letter-spacing: -0.02em;
+        color: var(--color-text-gray);
+      }
+
+      .point-title-main {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.03em;
+        color: var(--color-text-dark);
+      }
+
+      .point-title-main em {
+        font-style: normal;
+        color: var(--color-warm-orange);
+        background: linear-gradient(
+          transparent 62%,
+          rgba(217, 119, 54, 0.18) 62%
+        );
+        padding: 0 4px;
+      }
+      .function-bottom-image {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto; /* 원본 비율 유지 (잘리지 않음) */
+        border-radius: 18px; /* 위 박스들과 모서리 맞추기 */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 모바일 상세페이지 전체 래퍼 (최대 너비 520px 중앙 정렬) -->
+    <main class="detail-container">
+      <!-- ========================================================================
+         SECTION 1: 상단 히어로(메인) 영역
+         ======================================================================== -->
+      <header class="hero-section">
+        <!-- 알약(Pill) 형태의 상단 배지 -->
+        <div class="hero-badge">
+          <span>식물유래</span>
+          <span style="opacity: 0.5">·</span>
+          <span>무첨가</span>
+          <span style="opacity: 0.5">·</span>
+          <span>정제</span>
+        </div>
+
+        <!-- 메인 타이틀 및 핵심 기능성 부제목 -->
+        <h1 class="hero-title">몰트MSM</h1>
+        <p class="hero-subtitle">
+          <strong>관절 및 연골건강</strong>에<br />
+          지치지 않는 관절을 선물합니다.
+        </p>
+
+        <!-- 제품 누끼 이미지 배치 영역 (원형 글로우 + 바닥 그림자 연출) -->
+        <div class="product-showcase">
+          <div class="product-glow"></div>
+
+          <img
+            class="product-image"
+            src="./img/몰트 MSM 건강기능식품 제품 쇼케이스.png"
+            alt="몰트MSM 제품 패키지"
+          />
+        </div>
+
+        <!-- 하단 3단 스펙 요약 바 -->
+        <div class="hero-spec-bar">
+          <div class="spec-item">
+            <span class="spec-label">1일 섭취량 기준</span>
+            <span class="spec-value">MSM 2,000mg</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">원료 유래</span>
+            <span class="spec-value">식물성 MSM</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">용량 · 구성</span>
+            <span class="spec-value">2개월분 (120정)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================================================================
+         SECTION 2: 핵심 포인트 (POINT 01~03) - 중앙 정렬 타이틀로 시선 변주
+         ======================================================================== -->
+      <section class="point-section">
+        <div class="section-header-center">
+          <span class="eyebrow-orange">POINT</span>
+          <h2 class="section-title">
+            <span class="point-title-sub"
+              >부모님 일상의 활력을 채우는 정직한 선택</span
+            ><br />
+            <span class="point-title-main"
+              >캐나다산 <em>식물성 MSM 100%</em></span
+            >
+          </h2>
+        </div>
+
+        <div class="point-cards">
+          <!-- POINT 01 -->
+          <article class="point-card point-card-01">
+            <div class="point-num">01</div>
+            <div class="point-content">
+              <h3>자연 발효 추출 식물유래 MSM</h3>
+              <p>
+                맥아추출물 등 식물성 원료에서 자연 발효 공법으로 추출한 순수
+                식물유래 원료만을 담았습니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- POINT 02 -->
+          <article class="point-card point-card-02">
+            <div class="point-num">02</div>
+            <div class="point-content">
+              <h3>
+                고함량 원료 <span class="highlight-orange">MSM 100%</span>
+              </h3>
+              <p>
+                불필요한 부형제나 화학적 첨가물 없이 오직 주원료
+                <span class="highlight-orange">MSM 100%</span>로 정직하게 꽉
+                채웠습니다.
+              </p>
+            </div>
+          </article>
+
+          <!-- POINT 03 -->
+          <article class="point-card point-card-03">
+            <div class="point-num">03</div>
+            <div class="point-content">
+              <h3>
+                <span class="highlight-orange">하루 4정</span>, 간편한 섭취
+              </h3>
+              <p>
+                목 넘김이 편안한 500mg 정제 타입으로
+                <span class="highlight-orange">하루 4정</span>(1일 2회, 1회
+                2정)으로 일일 권장량을 간편하게 충족합니다.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 3: 기능성 정보 (부드러운 면 채움 박스 + 라인 아이콘)
+         ======================================================================== -->
+      <section class="function-section">
+        <div class="section-header-left">
+          <span class="eyebrow-orange" style="letter-spacing: 0.04em"
+            >기능성 내용</span
+          >
+          <h2 class="section-title">연골관리, 늦지 않았습니다</h2>
+        </div>
+
+        <div class="function-grid">
+          <!-- 박스 1: 연한 베이지 면 채움 + 관절/연골 아이콘 -->
+          <div class="function-box beige-fill">
+            <img
+              class="function-hover-img"
+              src="img/편안한%20관절,%20행복한%20일상.png"
+              alt="편안한 관절, 행복한 일상"
+            />
+            <div class="function-icon-wrap">
+              <!-- 관절/연골 상징 심플 SVG 아이콘 -->
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"
+                ></path>
+              </svg>
+            </div>
+            <span class="function-box-sub"></span>
+            <p class="function-box-main"></p>
+          </div>
+
+          <!-- 박스 2: 연한 그린 면 채움 + 인증/기준 아이콘 -->
+          <div class="function-box green-fill">
+            <img
+              class="function-hover-img"
+              src="img/섭취기준량,하루100프로.png"
+              alt="식약처 일일 섭취량 기준 MSM 2,000mg"
+            />
+            <div class="function-icon-wrap">
+              <!-- 인증/체크 마크 심플 SVG 아이콘 -->
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <span class="function-box-sub">식약처 일일 섭취량 기준</span>
+            <p class="function-box-main">
+              MSM 2,000mg<br />
+              100% 충족 설계
+            </p>
+          </div>
+        </div>
+
+        <!-- 하단 정제 실물 이미지 -->
+        <img
+          class="function-bottom-image"
+          src="img/MSM이런사람들이.png"
+          alt="몰트MSM 정제 실제 크기"
+        />
+      </section>
+
+      <!-- ========================================================================
+         SECTION 4: 원료 시험성적서 (딥 그린 배경 + MSM 순도 강조 + 골드 아이콘 2x2 그리드)
+         ======================================================================== -->
+      <section class="coa-section">
+        <p class="coa-sub">원료 품질 검증</p>
+        <h2 class="coa-title">
+          <span class="coa-gold">원료 시험성적서</span>로<br />확인했습니다
+        </h2>
+
+        <div class="coa-purity">
+          <span class="coa-purity-label">MSM 순도</span>
+          <span class="coa-purity-num">98.72%</span>
+        </div>
+
+        <div class="coa-features">
+          <div class="coa-feature">
+            <img src="img/blood-test.png" alt="검사 아이콘" class="coa-icon" />
+            <p><span class="coa-gold">NO!</span>기준 초과<br />중금속</p>
+          </div>
+
+          <div class="coa-feature">
+            <img
+              src="img/microscope.png"
+              alt="현미경 아이콘"
+              class="coa-icon"
+            />
+            <p>
+              대장균군·살모넬라·<br />황색포도상구균
+              <span class="coa-gold">음성</span>
+            </p>
+          </div>
+
+          <div class="coa-feature">
+            <img src="img/bone.png" alt="관절 아이콘" class="coa-icon" />
+            <p>
+              <span class="coa-gold">관절 및 연골건강</span>에<br />도움을 줄 수
+              있음
+            </p>
+          </div>
+
+          <div class="coa-feature">
+            <img
+              src="img/certificate.png"
+              alt="인증서 아이콘"
+              class="coa-icon"
+            />
+            <p>
+              <span class="coa-gold">COA</span> 및<br />품목제조신고
+              <span class="coa-gold">적합</span>
+            </p>
+          </div>
+        </div>
+
+        <p class="coa-footnote">
+          * 원료 제조사 시험성적서(COA) 및 품목제조신고 기준 사실 기반
+        </p>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 5: 섭취 방법 (SVG 미니 아이콘 + 3단 카드)
+         ======================================================================== -->
+      <section class="intake-section">
+        <img
+          class="intake-image"
+          src="img/MSM섭취루틴.png"
+          alt="섭취 방법: 1일 2회, 1회 2정, 충분한 물과 함께 섭취하세요"
+        />
+      </section>
+
+      <!-- ========================================================================
+         SECTION 6: 섭취 시 주의사항
+         ======================================================================== -->
+      <section class="caution-section">
+        <h3 class="info-heading">섭취 시 주의사항</h3>
+        <ul class="caution-list">
+          <li>신장질환이 있는 사람은 섭취 전 전문가와 상담하십시오.</li>
+          <li>이상사례 발생 시 섭취를 중단하고 전문가와 상담하십시오.</li>
+          <li>
+            특이체질, 알레르기 체질의 경우에는 개인에 따라 과민반응을 나타낼 수
+            있으므로 원료를 확인한 후 섭취하십시오.
+          </li>
+          <li>임산부 및 수유부, 의약품 복용 시 전문가와 상담하십시오.</li>
+          <li>섭취량 및 섭취방법을 확인하고 섭취하십시오.</li>
+        </ul>
+        <p class="caution-notice">
+          ※ 본 제품은 질병의 예방 및 치료를 위한 의약품이 아닌,
+          식품의약품안전처로부터 기능성을 인정받은 건강기능식품입니다.
+        </p>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 7: 제품 고시 정보 표
+         ======================================================================== -->
+      <section class="spec-table-section">
+        <h3 class="info-heading">제품 정보</h3>
+        <div class="spec-table">
+          <div class="spec-row">
+            <div class="spec-th">제품명</div>
+            <div class="spec-td">몰트MSM</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">식품의 유형</div>
+            <div class="spec-td">
+              건강기능식품 / MSM (디메틸설폰, Dimethylsulfone, 식이유황)
+            </div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">원료명 및 함량</div>
+            <div class="spec-td">
+              엠에스엠(MSM, 캐나다산) 100% [식물유래 자연 발효 추출]
+            </div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">내용량</div>
+            <div class="spec-td">60g (500mg × 120정 / 60일분)</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">포장재질</div>
+            <div class="spec-td">용기: HDPE / 뚜껑: PP (안심 밀폐 용기)</div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">소비기한</div>
+            <div class="spec-td">
+              제조일로부터 24개월 (제품 별도 표기일까지)
+            </div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">보관방법</div>
+            <div class="spec-td">
+              직사광선 및 고온다습한 곳을 피하여 서늘한 실온에 보관하시고, 개봉
+              후에는 흡습을 막기 위해 뚜껑을 꼭 닫아 보관하십시오.
+            </div>
+          </div>
+          <div class="spec-row">
+            <div class="spec-th">영양·기능정보</div>
+            <div class="spec-td">
+              1일 섭취량(4정, 2,000mg) 당 열량 0kcal, 탄수화물 0g, 단백질 0g,
+              지방 0g, 나트륨 0mg, <br />MSM(디메틸설폰) 2,000mg
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================
+         SECTION 8: 배송 · 교환 · 환불 안내
+         ======================================================================== -->
+      <footer class="shipping-section">
+        <h3 class="info-heading">배송 · 교환 · 환불 안내</h3>
+        <div class="shipping-list">
+          <div class="shipping-item">
+            <span class="shipping-tag">배송안내</span>
+            <span
+              >평일 오후 2시 이전 결제 완료 건에 한해 당일 출고됩니다.
+              <br />(주말 및 공휴일 제외)</span
+            >
+          </div>
+          <div class="shipping-item">
+            <span class="shipping-tag">교환·반품</span>
+            <span
+              >제품 수령일로부터 7일 이내 미개봉 상태에 한해 교환 및 반품이
+              가능합니다.</span
+            >
+          </div>
+          <div class="shipping-item">
+            <span class="shipping-tag">주의안내</span>
+            <span
+              >단순 변심에 의한 반품 시 왕복 배송비가 부과되며, 제품 개봉 및
+              섭취 후에는 반품이 불가합니다.</span
+            >
+          </div>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
